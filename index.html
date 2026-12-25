@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tyre & Battery Shop Management System — TechAgha</title>
+<meta name="description" content="Tyre sizes & brands stock, battery warranty claims, fitting jobs & fleet customers">
+<style>
+:root{--c1:#18181b;--c2:#eab308;--acc:#facc15;--bg:#eef2f7;--card:rgba(255,255,255,.86);--ink:#14202e;--mut:#5b6b7c;--line:#dbe4ee;--inp:#fff}
+body.dark{--bg:#0b1220;--card:rgba(20,30,48,.88);--ink:#e8eef7;--mut:#9db0c4;--line:#26364d;--inp:#101b2c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);transition:background .3s,color .3s}
+header{position:relative;overflow:hidden;color:#fff;padding:26px 20px 20px;background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size:220% 220%;animation:grad 9s ease infinite}
+@keyframes grad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+header .bub{position:absolute;border-radius:50%;background:rgba(255,255,255,.14);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hwrap{position:relative;display:flex;gap:16px;align-items:center;flex-wrap:wrap;max-width:1220px;margin:auto}
+.logo{font-size:44px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);width:78px;height:78px;border-radius:22px;display:grid;place-items:center;backdrop-filter:blur(6px);animation:float 5s ease-in-out infinite}
+h1{margin:0;font-size:clamp(22px,4vw,34px);letter-spacing:.2px}.tag{opacity:.93;margin-top:4px;max-width:640px}
+.badges{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.badge{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.35);padding:4px 11px;border-radius:99px;font-size:12.5px}
+.hbtns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:9px 15px;font-weight:600;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.22)}
+button.ghost{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff}
+button.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button.small{padding:5px 10px;font-size:13px;border-radius:8px}button.danger{background:#dc2626}
+nav{position:sticky;top:0;z-index:5;background:var(--card);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+nav button{background:transparent;color:var(--mut);border:1px solid var(--line)}
+nav button.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-color:transparent}
+main{max-width:1220px;margin:auto;padding:20px 16px 44px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(15,30,50,.08);animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.kpi .ic{font-size:24px}.kpi .v{font-size:25px;font-weight:800;margin:4px 0}.kpi .l{color:var(--mut);font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px;box-shadow:0 8px 24px rgba(15,30,50,.07);animation:rise .5s both}
+.panel h3{margin:0 0 12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--inp);color:var(--ink);min-width:140px;flex:1}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+.search{max-width:340px}
+.tblwrap{overflow-x:auto;margin-top:12px}table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;font-size:14.5px;white-space:nowrap}
+th{color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.5px}
+tr:hover td{background:rgba(127,160,200,.08)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:var(--mut)}
+.bar i{display:block;width:100%;max-width:52px;border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,var(--acc),var(--c2));animation:grow .8s both;min-height:4px}
+@keyframes grow{from{height:0}}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13px;background:var(--inp)}
+footer{text-align:center;color:var(--mut);padding:22px;font-size:13.5px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:#14202e;color:#fff;padding:12px 20px;border-radius:99px;transition:transform .35s;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#toast.show{transform:translate(-50%,0)}
+@media(max-width:640px){.logo{width:60px;height:60px;font-size:34px}.hbtns{margin-left:0}input,select{min-width:120px}}
+@media print{header,nav,.noprint,footer{display:none}body{background:#fff}}
+</style><!--TA-HERO-CSS--><style>
+html{scroll-behavior:smooth}
+.ta-hero{--hacc:#fff;position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 520px at 85% -10%,rgba(255,255,255,.28),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(0,0,0,.35),transparent 55%),linear-gradient(122deg,var(--h1) 0%,var(--h2) 135%);background-size:auto,auto,220% 220%;animation:taGrad 11s ease infinite}
+@keyframes taGrad{0%,100%{background-position:0 0,0 0,0% 50%}50%{background-position:0 0,0 0,100% 50%}}
+.ta-hero *{box-sizing:border-box}
+.ta-bub{position:absolute;border-radius:50%;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);animation:taFloat 6s ease-in-out infinite;pointer-events:none}
+@keyframes taFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+.ta-spark{position:absolute;color:#fff;opacity:.9;animation:taSpark 2.6s ease-in-out infinite;pointer-events:none;text-shadow:0 0 14px rgba(255,255,255,.9)}
+@keyframes taSpark{0%,100%{transform:scale(.55) rotate(0deg);opacity:.45}50%{transform:scale(1.25) rotate(35deg);opacity:1}}
+.ta-wrap{position:relative;flex:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(22px,4.5vh,52px) clamp(20px,4vw,56px) 14px;display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(18px,3.5vw,48px);align-items:center}
+.ta-copy>*{animation:taUp .8s both}
+.ta-copy>*:nth-child(2){animation-delay:.1s}.ta-copy>*:nth-child(3){animation-delay:.2s}.ta-copy>*:nth-child(4){animation-delay:.3s}.ta-copy>*:nth-child(5){animation-delay:.4s}
+@keyframes taUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.ta-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:7px 15px;font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+.ta-chip i{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:taPulse 1.8s infinite}
+@keyframes taPulse{70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.ta-hero h1{margin:16px 0 0;font-size:clamp(42px,6.4vw,82px);line-height:1.02;font-weight:900;letter-spacing:-.5px;text-shadow:0 4px 26px rgba(0,0,0,.35)}
+.ta-hero h1 span{display:block;font-size:.42em;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--hacc);margin-top:10px;text-shadow:none}
+.ta-tag{margin:16px 0 0;font-size:clamp(16px,2vw,22px);line-height:1.45;opacity:.95;max-width:560px}
+.ta-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.ta-chips b{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(4px);border-radius:99px;padding:7px 14px;font-size:13.5px;font-weight:650}
+.ta-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}
+.ta-btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#111827;text-decoration:none;font-weight:850;font-size:16.5px;padding:14px 24px;border-radius:99px;box-shadow:0 14px 34px rgba(0,0,0,.32);transition:transform .18s,box-shadow .18s}
+.ta-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 20px 42px rgba(0,0,0,.38)}
+.ta-btn em{font-style:normal;animation:taBounce 1.5s ease-in-out infinite}
+@keyframes taBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.ta-price{font-size:14.5px;font-weight:700;opacity:.95}
+.ta-panel{position:relative;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.45);border-radius:34px;backdrop-filter:blur(8px);box-shadow:0 30px 70px rgba(0,0,0,.32);padding:26px 26px 20px;overflow:hidden;animation:taUp .9s .25s both}
+.ta-shine{position:absolute;top:-20%;bottom:-20%;width:90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.34),transparent);transform:skewX(-18deg);animation:taShine 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes taShine{0%{left:-140px}55%,100%{left:115%}}
+.ta-stage{position:relative;height:clamp(210px,34vh,320px);display:grid;place-items:center}
+.ta-ring{position:absolute;width:min(66%,290px);aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.55);background:rgba(255,255,255,.1);animation:taSpin 16s linear infinite}
+.ta-ring i{position:absolute;width:17px;height:17px;border-radius:50%;background:var(--hacc);border:3px solid #fff}
+.ta-ring i:nth-child(1){top:-9px;left:calc(50% - 9px)}
+.ta-ring i:nth-child(2){bottom:9%;left:-4px}
+.ta-ring i:nth-child(3){bottom:9%;right:-4px}
+@keyframes taSpin{to{transform:rotate(360deg)}}
+.ta-motif{position:relative;font-size:clamp(104px,15vw,168px);line-height:1;filter:drop-shadow(0 24px 26px rgba(0,0,0,.38));animation:taBob 3.2s ease-in-out infinite}
+@keyframes taBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-17px) rotate(2deg)}}
+.ta-mini{position:absolute;width:58px;height:58px;border-radius:19px;display:grid;place-items:center;font-size:29px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(5px);box-shadow:0 12px 26px rgba(0,0,0,.24);animation:taFloat 4.6s ease-in-out infinite}
+.ta-mini.m1{top:4%;left:3%}.ta-mini.m2{top:12%;right:2%;animation-delay:1.1s}.ta-mini.m3{bottom:5%;right:7%;animation-delay:2s}
+.ta-bars{display:flex;align-items:flex-end;gap:10px;height:88px;border-bottom:2px solid rgba(255,255,255,.65);padding:0 8px}
+.ta-bars i{flex:1;border-radius:10px 10px 3px 3px;background:linear-gradient(180deg,#fff,var(--hacc));transform-origin:bottom;animation:taBar 2.2s ease-in-out infinite alternate}
+.ta-bars i:nth-child(1){height:46%}.ta-bars i:nth-child(2){height:72%;animation-delay:.25s}.ta-bars i:nth-child(3){height:56%;animation-delay:.5s}.ta-bars i:nth-child(4){height:94%;animation-delay:.75s}.ta-bars i:nth-child(5){height:68%;animation-delay:1s}
+@keyframes taBar{from{transform:scaleY(.62)}to{transform:scaleY(1)}}
+.ta-panel p{margin:11px 4px 0;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;opacity:.92;display:flex;justify-content:space-between}
+.ta-marquee{position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,.32);border-bottom:1px solid rgba(255,255,255,.32);background:rgba(0,0,0,.18);padding:9px 0;white-space:nowrap}
+.ta-marquee div{display:inline-block;font-weight:800;letter-spacing:2.2px;font-size:13.5px;text-transform:uppercase;animation:taMarq 22s linear infinite}
+@keyframes taMarq{to{transform:translateX(-50%)}}
+.ta-strip{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:13px clamp(20px,4vw,56px);background:rgba(4,9,18,.82);font-size:15px}
+.ta-strip .ta-t{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--h2),var(--hacc));color:#fff}
+.ta-strip b{font-size:16.5px}.ta-strip .ta-r{margin-left:auto;opacity:.88;font-size:13.5px}
+.ta-scroll{font-weight:800;animation:taBounce 1.5s ease-in-out infinite}
+@media(max-width:760px){
+ .ta-wrap{grid-template-columns:1fr;gap:14px;padding-top:20px;align-content:center}
+ .ta-hero h1{font-size:clamp(36px,11vw,52px)}
+ .ta-stage{height:190px}.ta-motif{font-size:104px}.ta-mini{width:46px;height:46px;font-size:23px;border-radius:15px}
+ .ta-bars{height:58px}.ta-tag{font-size:16px}.ta-strip .ta-r{display:none}
+}
+@media(prefers-reduced-motion:reduce){.ta-hero,.ta-hero *{animation:none!important}}
+@media print{.ta-hero{display:none!important}}
+</style><!--/TA-HERO-CSS--></head><body><!--TA-HERO--><section class="ta-hero" style="--h1:#18181b;--h2:#eab308;--hacc:#f5dc8f" aria-label="Tyre &amp; Battery Shop hero">
+<span class="ta-bub" style="width:150px;height:150px;right:5%;top:-60px"></span>
+<span class="ta-bub" style="width:76px;height:76px;left:42%;bottom:16%;animation-delay:1.3s"></span>
+<span class="ta-bub" style="width:46px;height:46px;left:4%;top:20%;animation-delay:2.1s"></span>
+<span class="ta-spark" style="left:55%;top:12%;font-size:26px">✦</span>
+<span class="ta-spark" style="left:8%;bottom:26%;font-size:20px;animation-delay:.8s">✦</span>
+<span class="ta-spark" style="right:7%;bottom:32%;font-size:30px;animation-delay:1.5s">✦</span>
+<div class="ta-wrap">
+<div class="ta-copy">
+<div class="ta-chip"><i></i>Auto Services</div>
+<h1>Tyre &amp; Battery Shop<span>Management System</span></h1>
+<p class="ta-tag">Tyre stock, warranty claims &amp; fitting jobs — smart, simple software for your business.</p>
+<div class="ta-chips"><b>Battery Warranty Claims</b><b>Fitting &amp; Alignment Jobs</b><b>Fleet Customers</b><b>Old Tyre / Battery Exchange</b></div>
+<div class="ta-cta"><a class="ta-btn" href="#ta-dashboard">Open Dashboard <em>↓</em></a><span class="ta-price">Rs 6,000 &nbsp;•&nbsp; Demo data &nbsp;•&nbsp; Works offline</span></div>
+</div>
+<div class="ta-panel"><span class="ta-shine"></span>
+<div class="ta-stage"><div class="ta-ring"><i></i><i></i><i></i></div><div class="ta-motif">🛞</div>
+<span class="ta-mini m1">🔋</span><span class="ta-mini m2">🔧</span><span class="ta-mini m3">🚕</span></div>
+<div class="ta-bars"><i></i><i></i><i></i><i></i><i></i></div>
+<p><span>Live Dashboard</span><span>Sales • Reports</span></p>
+</div>
+</div>
+<div class="ta-marquee"><div>Battery Warranty Claims &nbsp;✦&nbsp; Fitting &amp; Alignment Jobs &nbsp;✦&nbsp; Fleet Customers &nbsp;✦&nbsp; Old Tyre / Battery Exchange &nbsp;✦&nbsp; Dashboard &nbsp;✦&nbsp; Billing &nbsp;✦&nbsp; Reports &nbsp;✦&nbsp; TechAgha &nbsp;✦&nbsp; Battery Warranty Claims &nbsp;✦&nbsp; Fitting &amp; Alignment Jobs &nbsp;✦&nbsp; Fleet Customers &nbsp;✦&nbsp; Old Tyre / Battery Exchange &nbsp;✦&nbsp; Dashboard &nbsp;✦&nbsp; Billing &nbsp;✦&nbsp; Reports &nbsp;✦&nbsp; TechAgha &nbsp;✦&nbsp; </div></div>
+<div class="ta-strip"><span class="ta-t">T</span><b>TechAgha</b><span>• techagha.com</span><span class="ta-r">Business Software by Muhammad Masna</span><span class="ta-scroll">Scroll ↓</span></div>
+</section><div id="ta-dashboard"></div><!--/TA-HERO-->
+<header>
+<span class="bub" style="width:130px;height:130px;right:6%;top:-50px"></span>
+<span class="bub" style="width:70px;height:70px;right:22%;bottom:-30px;animation-delay:1.2s"></span>
+<span class="bub" style="width:46px;height:46px;left:38%;top:8px;animation-delay:2s"></span>
+<div class="hwrap"><div class="logo">🛞</div>
+<div><h1>Tyre & Battery Shop Management System</h1><div class="tag">Tyre sizes & brands stock, battery warranty claims, fitting jobs & fleet customers</div>
+<div class="badges"><span class="badge">✨ TechAgha Business Software</span><span class="badge">🧪 Demo data — labelled (Demo)</span><span class="badge">💾 Saves in this browser</span></div></div>
+<div class="hbtns"><button class="ghost" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+<button class="ghost" onclick="resetDemo()">↺ Reset Demo</button></div></div></header>
+<nav id="nav"></nav><main id="main"></main>
+<footer>Tyre & Battery Shop Management System by <b>TechAgha</b> • techagha.com • Demo version — data stays in this browser (localStorage), no server database.</footer>
+<div id="toast"></div>
+<script>
+const APP={"slug": "tyre-battery-shop", "name": "Tyre & Battery Shop", "title": "Tyre & Battery Shop Management System", "icon": "🛞", "tagline": "Tyre sizes & brands stock, battery warranty claims, fitting jobs & fleet customers", "collections": [{"key": "customers", "label": "Customers", "icon": "👥", "fields": [{"k": "name", "label": "Name", "type": "text"}, {"k": "phone", "label": "Phone / WhatsApp", "type": "tel"}, {"k": "extra", "label": "Vehicle / Note", "type": "text"}, {"k": "area", "label": "Area / Address", "type": "text"}], "seed": [{"name": "Imran Bhai (Demo)", "phone": "0334-7778899", "extra": "Corolla 195/65 R15", "area": "Main Road"}, {"name": "City Taxi Fleet (Demo)", "phone": "0300-4005006", "extra": "Fleet — 18 cars", "area": "Saddar"}, {"name": "Shazia Baji (Demo)", "phone": "0322-4445566", "extra": "Cultus battery change", "area": "Street 12"}, {"name": "Delivery Riders Co (Demo)", "phone": "0346-1010101", "extra": "Bike tyres bulk", "area": "Koranagi"}, {"name": "Omar Sheikh (Demo)", "phone": "0335-1122334", "extra": "Fortuner 265/65 R17", "area": "Shahrah-e-Faisal"}]}, {"key": "items", "label": "Tyres & Batteries", "icon": "📦", "fields": [{"k": "name", "label": "Name", "type": "text"}, {"k": "price", "label": "Price (Rs)", "type": "number"}, {"k": "stock", "label": "Stock / Qty", "type": "number"}, {"k": "category", "label": "Category", "type": "text"}], "seed": [{"name": "Tyre 195/65 R15 — Brand A", "price": 24500, "stock": 36, "category": "Car Tyre"}, {"name": "Tyre 185/65 R14 — Brand B", "price": 19800, "stock": 28, "category": "Car Tyre"}, {"name": "Tyre 265/65 R17 — All Terrain", "price": 68500, "stock": 12, "category": "SUV Tyre"}, {"name": "Battery 70Ah — Warranty 12m", "price": 28500, "stock": 22, "category": "Battery"}, {"name": "Battery 45Ah — Warranty 12m", "price": 19500, "stock": 30, "category": "Battery"}, {"name": "Bike Tyre 90/90-18", "price": 8500, "stock": 45, "category": "Bike Tyre"}]}, {"key": "sales", "label": "Sales / Billing", "icon": "🧾", "fields": [{"k": "customer", "label": "Customer", "type": "text"}, {"k": "item", "label": "Item / Service", "type": "text"}, {"k": "amount", "label": "Amount (Rs)", "type": "number"}, {"k": "date", "label": "Date", "type": "date"}, {"k": "status", "label": "Status", "type": "select", "options": ["Paid", "Pending", "Partial"]}], "seed": [{"customer": "Imran Bhai (Demo)", "item": "Tyres 195/65 R15 x2 + fitting", "amount": 51000, "date": "2026-12-20", "status": "Paid"}, {"customer": "City Taxi Fleet (Demo)", "item": "Tyres x8 fleet rate", "amount": 152000, "date": "2026-12-21", "status": "Partial"}, {"customer": "Shazia Baji (Demo)", "item": "Battery 45Ah", "amount": 19500, "date": "2026-12-22", "status": "Paid"}, {"customer": "Omar Sheikh (Demo)", "item": "All-terrain tyres x4", "amount": 274000, "date": "2026-12-23", "status": "Partial"}, {"customer": "Delivery Riders Co (Demo)", "item": "Bike tyres x10", "amount": 82000, "date": "2026-12-24", "status": "Pending"}]}, {"key": "expenses", "label": "Expenses", "icon": "💸", "fields": [{"k": "title", "label": "Expense", "type": "text"}, {"k": "amount", "label": "Amount (Rs)", "type": "number"}, {"k": "date", "label": "Date", "type": "date"}, {"k": "category", "label": "Category", "type": "text"}], "seed": [{"title": "Tyre supplier payment", "amount": 420000, "date": "2026-12-20", "category": "Stock"}, {"title": "Battery supplier", "amount": 180000, "date": "2026-12-21", "category": "Stock"}, {"title": "Shop rent", "amount": 70000, "date": "2026-12-22", "category": "Rent"}, {"title": "Fitter salaries", "amount": 90000, "date": "2026-12-23", "category": "Salary"}]}, {"key": "warranty", "label": "Battery Warranty Claims", "icon": "🛡️", "fields": [{"k": "customer", "label": "Customer", "type": "text"}, {"k": "battery", "label": "Battery", "type": "text"}, {"k": "serial", "label": "Serial No.", "type": "text"}, {"k": "expiry", "label": "Warranty Till", "type": "date"}, {"k": "status", "label": "Status", "type": "select", "options": ["Active", "Claim Filed", "Replaced", "Expired"]}], "seed": [{"customer": "Shazia Baji (Demo)", "battery": "Battery 45Ah", "serial": "BAT-DEMO-101", "expiry": "2027-12-22", "status": "Active"}, {"customer": "Imran Bhai (Demo)", "battery": "Battery 70Ah", "serial": "BAT-DEMO-087", "expiry": "2027-03-15", "status": "Claim Filed"}, {"customer": "City Taxi Fleet (Demo)", "battery": "Battery 70Ah x4", "serial": "BAT-DEMO-110-113", "expiry": "2027-12-21", "status": "Active"}]}, {"key": "jobs", "label": "Fitting & Alignment Jobs", "icon": "🔧", "fields": [{"k": "customer", "label": "Customer", "type": "text"}, {"k": "vehicle", "label": "Vehicle", "type": "text"}, {"k": "work", "label": "Work", "type": "text"}, {"k": "date", "label": "Date", "type": "date"}, {"k": "status", "label": "Status", "type": "select", "options": ["Waiting", "In Bay", "Done", "Delivered"]}], "seed": [{"customer": "Omar Sheikh (Demo)", "vehicle": "Fortuner", "work": "4 tyres + alignment + balancing", "date": "2026-12-26", "status": "In Bay"}, {"customer": "Imran Bhai (Demo)", "vehicle": "Corolla", "work": "Rotation + balancing", "date": "2026-12-26", "status": "Waiting"}, {"customer": "City Taxi Fleet (Demo)", "vehicle": "Taxi #7", "work": "2 tyres fitting", "date": "2026-12-24", "status": "Delivered"}]}, {"key": "fleet", "label": "Fleet Customers", "icon": "🚕", "fields": [{"k": "company", "label": "Company", "type": "text"}, {"k": "vehicles", "label": "Vehicles", "type": "number"}, {"k": "balance", "label": "Balance (Rs)", "type": "number"}, {"k": "status", "label": "Status", "type": "select", "options": ["Active", "Payment Due", "Settled"]}], "seed": [{"company": "City Taxi Fleet (Demo)", "vehicles": 18, "balance": 76000, "status": "Payment Due"}, {"company": "Delivery Riders Co (Demo)", "vehicles": 25, "balance": 82000, "status": "Payment Due"}, {"company": "School Vans Group (Demo)", "vehicles": 9, "balance": 0, "status": "Settled"}]}, {"key": "oldstock", "label": "Old Tyre / Battery Exchange", "icon": "♻️", "fields": [{"k": "customer", "label": "Customer", "type": "text"}, {"k": "item", "label": "Old Item Received", "type": "text"}, {"k": "value", "label": "Exchange Value (Rs)", "type": "number"}, {"k": "status", "label": "Status", "type": "select", "options": ["In Yard", "Sold to Recycler", "Disposed"]}], "seed": [{"customer": "Imran Bhai (Demo)", "item": "Old tyres x2", "value": 3000, "status": "In Yard"}, {"customer": "Shazia Baji (Demo)", "item": "Old battery 45Ah", "value": 4500, "status": "Sold to Recycler"}, {"customer": "Omar Sheikh (Demo)", "item": "Old all-terrain x4", "value": 16000, "status": "In Yard"}]}]};
+const KEY="techagha_"+APP.slug+"_v1", TKEY=KEY+"_theme";
+let db; try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){db=null}
+if(!db||!db.sales){db={};APP.collections.forEach(c=>db[c.key]=JSON.parse(JSON.stringify(c.seed)));save()}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function col(k){return APP.collections.find(c=>c.key===k)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function money(n){return "Rs "+Number(n||0).toLocaleString("en-PK")}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
+let tab="Dashboard", editIdx=-1, query="";
+const tabs=["Dashboard",...APP.collections.map(c=>c.label),"Reports"];
+function setTab(t){tab=t;editIdx=-1;query="";render();window.scrollTo({top:0,behavior:"smooth"})}
+function toggleTheme(){document.body.classList.toggle("dark");const d=document.body.classList.contains("dark");localStorage.setItem(TKEY,d?"dark":"light");document.getElementById("themeBtn").textContent=d?"☀️ Light":"🌙 Dark"}
+if(localStorage.getItem(TKEY)==="dark"){document.body.classList.add("dark");document.getElementById("themeBtn").textContent="☀️ Light"}
+function resetDemo(){if(!confirm("Reset all demo data to the original sample?"))return;db={};APP.collections.forEach(c=>db[c.key]=JSON.parse(JSON.stringify(c.seed)));save();editIdx=-1;render();toast("Demo data reset ✓")}
+function sum(rows,f){return rows.reduce((a,r)=>a+Number(r[f]||0),0)}
+function statusPill(v){return '<span class="pill">'+esc(v)+"</span>"}
+function cell(c,f,r){const v=r[f.k];if(f.k==="status"||f.k==="stage")return statusPill(v);
+ if(/amount|price|cost|balance|total|paid|monthly|estimate|yearly/.test(f.k)&&f.type==="number")return "<b>"+money(v)+"</b>";
+ return esc(v)}
+function tableHTML(c,rows,actions){
+ const q=query.toLowerCase();
+ const shown=rows.map((r,i)=>[r,i]).filter(([r])=>!q||JSON.stringify(r).toLowerCase().includes(q));
+ let h='<div class="tblwrap"><table><tr>'+c.fields.map(f=>"<th>"+esc(f.label)+"</th>").join("")+(actions?"<th>Actions</th>":"")+"</tr>";
+ if(!shown.length)h+='<tr><td colspan="'+(c.fields.length+1)+'">No records found. Add one above 👆</td></tr>';
+ shown.forEach(([r,i])=>{h+="<tr>"+c.fields.map(f=>"<td>"+cell(c,f,r)+"</td>").join("");
+  if(actions){h+='<td><button class="small alt" onclick="editRow(\''+c.key+"',"+i+')">✏️ Edit</button> <button class="small danger" onclick="delRow(\''+c.key+"',"+i+')">🗑</button>';
+   if(c.key==="sales")h+=' <button class="small" onclick="printInvoice('+i+')">🖨 Invoice</button>';
+   h+="</td>"}h+="</tr>"});
+ return h+"</table></div><p style='color:var(--mut);font-size:13px'>Showing "+shown.length+" of "+rows.length+" records</p>"}
+function formHTML(c){
+ const cur=editIdx>=0?db[c.key][editIdx]:{};
+ let h='<div class="panel"><h3>'+(editIdx>=0?"✏️ Edit":"➕ Add")+" — "+esc(c.label)+'</h3><div class="row">';
+ c.fields.forEach(f=>{const v=cur[f.k]==null?"":cur[f.k];
+  if(f.type==="select"){h+='<select id="f_'+f.k+'">'+f.options.map(o=>'<option '+(o===v?"selected":"")+">"+esc(o)+"</option>").join("")+"</select>"}
+  else h+='<input id="f_'+f.k+'" type="'+f.type+'" placeholder="'+esc(f.label)+'" value="'+esc(v)+'">'});
+ h+='<button onclick="saveRow(\''+c.key+'\')">'+(editIdx>=0?"💾 Update":"➕ Add")+"</button>";
+ if(editIdx>=0)h+='<button class="alt" onclick="editIdx=-1;render()">Cancel</button>';
+ return h+"</div></div>"}
+function saveRow(k){const c=col(k),r={};let ok=true;
+ c.fields.forEach(f=>{let v=document.getElementById("f_"+f.k).value.trim();if(f.type==="number")v=Number(v||0);r[f.k]=v;if(f.k==="name"||f.k==="customer"||f.k==="patient"||f.k==="client"||f.k==="title"||f.k==="item"||f.k==="service"){if(!v)ok=false}});
+ if(!ok){toast("⚠ Please fill the main name field");return}
+ if(editIdx>=0){db[k][editIdx]=r;toast("Updated ✓")}else{db[k].unshift(r);toast("Added ✓")}
+ editIdx=-1;save();render()}
+function editRow(k,i){editIdx=i;tab=col(k).label;render();window.scrollTo({top:0,behavior:"smooth"})}
+function delRow(k,i){if(!confirm("Delete this record?"))return;db[k].splice(i,1);editIdx=-1;save();render();toast("Deleted ✓")}
+function printInvoice(i){const s=db.sales[i];const w=window.open("","_blank","width=520,height=640");
+ w.document.write("<html><head><title>Invoice</title><style>body{font-family:Arial;padding:28px;color:#14202e}h2{margin:0}.box{border:2px solid #14202e;border-radius:14px;padding:22px}table{width:100%;border-collapse:collapse;margin-top:14px}td{padding:9px;border-bottom:1px solid #ddd}.tot{font-size:20px;font-weight:bold;text-align:right;margin-top:14px}</style></head><body><div class='box'><h2>"+esc(APP.icon)+" "+esc(APP.title)+"</h2><p>TechAgha Business Software • techagha.com</p><hr><p><b>Customer:</b> "+esc(s.customer)+"<br><b>Date:</b> "+esc(s.date)+"<br><b>Status:</b> "+esc(s.status)+"</p><table><tr><td>"+esc(s.item)+"</td><td style='text-align:right'>"+money(s.amount)+"</td></tr></table><div class='tot'>Total: "+money(s.amount)+"</div><p style='color:#666;font-size:12px'>Demo invoice generated from browser demo data.</p></div><script>window.print()<\/script></body></html>");
+ w.document.close()}
+function exportCSV(){const rows=[["Customer","Item/Service","Amount","Date","Status"],...db.sales.map(s=>[s.customer,s.item,s.amount,s.date,s.status])];
+ const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=APP.slug+"-sales.csv";a.click();toast("CSV downloaded ✓")}
+function dashboard(){
+ const sales=sum(db.sales,"amount"),exp=sum(db.expenses,"amount"),pend=db.sales.filter(s=>s.status!=="Paid").reduce((a,s)=>a+Number(s.amount||0),0);
+ const kpis=[["💰","Total Sales",money(sales)],["💸","Expenses",money(exp)],["📈","Profit",money(sales-exp)],["⏳","Pending Amount",money(pend)],
+  ["👥",col("customers").label,db.customers.length],["📦",col("items").label,db.items.length]];
+ let h='<div class="kpis">'+kpis.map((k,i)=>'<div class="kpi" style="animation-delay:'+(i*0.07)+'s"><div class="ic">'+k[0]+'</div><div class="v">'+k[2]+'</div><div class="l">'+esc(k[1])+"</div></div>").join("")+"</div>";
+ const byDate={};db.sales.forEach(s=>byDate[s.date]=(byDate[s.date]||0)+Number(s.amount||0));
+ const days=Object.keys(byDate).sort().slice(-7),mx=Math.max(...days.map(d=>byDate[d]),1);
+ h+='<div class="panel"><h3>📊 Sales Trend</h3><div class="bars">'+days.map(d=>'<div class="bar"><b>'+money(byDate[d])+'</b><i style="height:'+Math.max(6,byDate[d]/mx*105)+'px"></i><span>'+esc(d.slice(5))+"</span></div>").join("")+"</div></div>";
+ const mods=APP.collections.slice(4);
+ if(mods.length)h+='<div class="panel"><h3>🧩 Specialized Modules</h3><div class="chips">'+mods.map(c=>'<span class="chip">'+c.icon+" "+esc(c.label)+": <b>"+db[c.key].length+"</b></span>").join("")+"</div></div>";
+ const low=db.items.filter(i=>Number(i.stock)<=10);
+ if(low.length)h+='<div class="panel"><h3>⚠ Low Stock Alert</h3><div class="chips">'+low.map(i=>'<span class="chip">'+esc(i.name)+" — "+esc(i.stock)+" left</span>").join("")+"</div></div>";
+ h+='<div class="panel"><h3>🧾 Recent Sales</h3>'+tableHTML(col("sales"),db.sales.slice(0,5),false)+"</div>";
+ return h}
+function reports(){
+ const sales=sum(db.sales,"amount"),exp=sum(db.expenses,"amount");
+ let h='<div class="kpis">'+[["💰","Total Sales",money(sales)],["💸","Total Expenses",money(exp)],["📈","Net Profit",money(sales-exp)],["🧾","Invoices",db.sales.length]]
+  .map(k=>'<div class="kpi"><div class="ic">'+k[0]+'</div><div class="v">'+k[2]+'</div><div class="l">'+k[1]+"</div></div>").join("")+"</div>";
+ h+='<div class="panel"><h3>📋 Module Summary</h3><div class="chips">'+APP.collections.map(c=>'<span class="chip">'+c.icon+" "+esc(c.label)+": <b>"+db[c.key].length+"</b></span>").join("")+"</div>";
+ h+='<div class="row" style="margin-top:16px"><button onclick="exportCSV()">⬇ Export Sales CSV</button><button class="alt" onclick="window.print()">🖨 Print Report</button><button class="alt" onclick="resetDemo()">↺ Reset Demo Data</button></div>';
+ h+="<p style='color:var(--mut)'>Demo note: all records are sample data stored only in this browser (localStorage). Clearing browser data removes them; use CSV export for backup.</p></div>";
+ h+='<div class="panel"><h3>🧾 All Sales</h3>'+tableHTML(col("sales"),db.sales,true)+"</div>";
+ return h}
+function render(){
+ document.getElementById("nav").innerHTML=tabs.map(t=>'<button class="'+(t===tab?"on":"")+'" onclick="setTab(\''+t.replace(/'/g,"\\'")+'\')">'+esc(t)+"</button>").join("");
+ let h="";
+ if(tab==="Dashboard")h=dashboard();
+ else if(tab==="Reports")h=reports();
+ else{const c=APP.collections.find(x=>x.label===tab);
+  h=formHTML(c)+'<div class="panel"><div class="row"><h3 style="margin:0">'+c.icon+" "+esc(c.label)+'</h3><input class="search" placeholder="🔍 Search records..." value="'+esc(query)+'" oninput="query=this.value;renderSearch(this)"></div>'+tableHTML(c,db[c.key],true)+"</div>"}
+ document.getElementById("main").innerHTML=h}
+function renderSearch(el){const pos=el.selectionStart;render();const n=document.querySelector(".search");if(n){n.focus();n.setSelectionRange(pos,pos)}}
+render();
+</script></body></html>
